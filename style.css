@@ -239,3 +239,17 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
     .pdp-title { font-size: 24px; }
     .pdp-price { font-size: 28px; }
 }
+/* ЖЕСТКИЙ ФИКС СЕТКИ */
+.products-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 25px !important;
+    width: 100% !important;
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+    }
+}
