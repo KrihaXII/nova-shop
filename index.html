@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØVA | Молодой бренд одежды</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span>📍 Москва</span>
+            <div class="top-links">
+                <a href="#">Доставка</a>
+                <a href="#">Оплата</a>
+                <a href="#">Гарантия</a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-inner container">
+            <div class="logo" onclick="goToCatalog()">NØVA</div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Найти на NØVA">
+                <button id="searchBtn" aria-label="Поиск">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <button id="themeToggle" class="icon-btn" aria-label="Сменить тему"></button>
+                
+                <button id="wishlistBtnHeader" class="icon-btn" aria-label="Wishlist">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span id="wishlistCount" class="badge-count">0</span>
+                </button>
+                
+                <button id="profileBtnHeader" class="icon-btn profile-btn" aria-label="Профиль">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span id="headerUserName" style="display:none; font-size: 12px; margin-left: 5px; font-weight: 700; color: var(--accent);"></span>
+                </button>
+
+                <button id="cartBtnHeader" class="icon-btn cart-btn" aria-label="Корзина">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span id="cartCount" class="badge-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout container" id="mainLayout">
+        <div id="appView" class="app-view">
+            
+            <div id="catalogWrapper" class="catalog-wrapper">
+                <aside class="sidebar" id="sidebar">
+                    <h3>Категории</h3>
+                    <div id="categoryTree"></div>
+                    <h3>Сортировка</h3>
+                    <select id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Сначала дешевле</option>
+                        <option value="price-desc">Сначала дороже</option>
+                    </select>
+                </aside>
+
+                <section class="catalog" id="catalogView">
+                    <div class="catalog-header">
+                        <h2 id="catalogTitle">Все товары</h2>
+                    </div>
+                    <div class="products-grid" id="productsGrid"></div>
+                    <div id="emptyState" class="empty-state hidden">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M8 15s1.5-2 4-2 4 2 4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                        <h3>Упс... Ничего не нашли</h3>
+                        <p>Попробуйте изменить запрос или фильтры</p>
+                        <button onclick="resetFilters()" class="btn-primary" style="width:auto; padding:10px 30px;">Сбросить фильтры</button>
+                    </div>
+                </section>
+            </div>
+
+            <section class="product-page hidden" id="productPageView"></section>
+
+        </div>
+    </main>
+
+    <!-- МОДАЛКА ВЫБОРА РАЗМЕРА -->
+    <div class="modal-overlay" id="sizeModal">
+        <div class="modal size-modal">
+            <div class="modal-header">
+                <h2>Выберите размер</h2>
+                <button id="closeSizeModal" class="icon-btn">✕</button>
+            </div>
+            <p class="size-table-link" onclick="showToast('Таблица размеров в разработке')">Таблица размеров</p>
+            <div class="size-options" id="modalSizesContainer"></div>
+            <button id="confirmSizeBtn" class="btn-primary" style="margin-top:20px;">В корзину</button>
+        </div>
+    </div>
+
+    <!-- WISHLIST МОДАЛКА -->
+    <div class="modal-overlay" id="wishlistModal">
+        <div class="modal" style="max-width: 600px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2>Wishlist</h2>
+                <button id="closeWishlist" class="icon-btn">✕</button>
+            </div>
+            <div id="wishlistList" class="wishlist-list"></div>
+        </div>
+    </div>
+
+    <!-- ПРОФИЛЬ МОДАЛКА -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2>Личный кабинет</h2>
+                <button id="closeProfile" class="icon-btn">✕</button>
+            </div>
+            
+            <div id="profileLoggedOut">
+                <input type="email" id="loginEmail" placeholder="Email">
+                <input type="password" id="loginPass" placeholder="Пароль">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="use2FA"> Включить 2FA
+                </label>
+                <button id="loginBtn" class="btn-primary">Войти / Зарегистрироваться</button>
+            </div>
+
+            <div id="profileLoggedIn" class="hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; padding-bottom:15px; border-bottom:1px solid var(--border-color);">
+                    <div>
+                        <div style="font-size:12px; color:var(--text-secondary);">Вы вошли как:</div>
+                        <div id="userEmailDisplay" style="font-weight:700; font-size:16px; word-break: break-all;"></div>
+                    </div>
+                </div>
+
+                <div class="profile-tabs">
+                    <button class="tab-btn active" onclick="switchProfileTab('orders')">Заказы</button>
+                    <button class="tab-btn" onclick="switchProfileTab('favs')">Wishlist</button>
+                </div>
+                <div id="tab-orders" class="tab-content" style="min-height:100px;">
+                    <p style="text-align:center; color:var(--text-secondary); margin-top:20px;">У вас пока нет заказов.</p>
+                </div>
+                <div id="tab-favs" class="tab-content hidden" style="min-height:100px;">
+                    <div id="profileFavsList" class="wishlist-list"></div>
+                </div>
+                
+                <button id="logoutBtn" class="btn-outline" style="margin-top:20px;">Выйти из аккаунта</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2FA МОДАЛКА -->
+    <div class="modal-overlay" id="twoFAModal">
+        <div class="modal">
+            <h2>Подтверждение</h2>
+            <p style="color:var(--text-secondary); margin-bottom:15px;">Введите код из письма (демо-код: <b>1234</b>)</p>
+            <input type="text" id="twoFACode" placeholder="0000">
+            <button id="verify2FA" class="btn-primary">Подтвердить</button>
+        </div>
+    </div>
+
+    <!-- ЧЕКАУТ МОДАЛКА -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal">
+            <h2>Оформление заказа</h2>
+            <form id="checkoutForm">
+                <input type="text" placeholder="ФИО" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Телефон" required>
+                <input type="text" placeholder="Адрес доставки" required>
+                <button type="submit" class="btn-primary">Подтвердить заказ</button>
+                <button type="button" id="closeCheckout" class="btn-outline">Отмена</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- КОРЗИНА -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h2>Корзина</h2>
+            <button id="closeCart" class="icon-btn">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+            <button id="clearCartBtn" class="btn-outline">Очистить корзину</button>
+            <button id="checkoutBtn" class="btn-primary">Оформить заказ</button>
+        </div>
+    </aside>
+
+    <!-- МОБИЛЬНАЯ НАВИГАЦИЯ -->
+    <nav class="mobile-nav">
+        <button onclick="goToCatalog()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Каталог</span>
+        </button>
+        <button onclick="focusSearch()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Поиск</span>
+        </button>
+        <button onclick="toggleCart(true)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Корзина</span>
+        </button>
+        <button onclick="toggleProfile(true)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Профиль</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
