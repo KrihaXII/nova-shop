@@ -463,3 +463,35 @@ function setupEventListeners() {
 
     document.getElementById('logoutBtn').addEventListener('click', logoutUser);
 }
+// --- НОВОГОДНИЙ СНЕГОПАД ---
+function createSnow() {
+    const container = document.getElementById('snow-container');
+    if (!container) return;
+    
+    const snowflakeCount = 50; // Количество снежинок (можно увеличить)
+    
+    for (let i = 0; i < snowflakeCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.innerHTML = '❅'; // Символ снежинки
+        
+        // Рандомные параметры для каждой снежинки
+        const left = Math.random() * 100; // Позиция по горизонтали
+        const animationDuration = Math.random() * 5 + 5; // Скорость падения (5-10 сек)
+        const delay = Math.random() * 5; // Задержка старта
+        const size = Math.random() * 1.5 + 0.5; // Размер
+        
+        snowflake.style.left = left + '%';
+        snowflake.style.animationDuration = animationDuration + 's';
+        snowflake.style.animationDelay = delay + 's';
+        snowflake.style.fontSize = size + 'em';
+        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+        
+        container.appendChild(snowflake);
+    }
+}
+
+// Запускаем снег после загрузки DOM
+document.addEventListener('DOMContentLoaded', () => {
+    createSnow();
+});
