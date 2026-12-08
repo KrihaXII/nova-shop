@@ -36,10 +36,8 @@ body { background-color: var(--bg-color); color: var(--text-color); overflow-x: 
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; border: none; font-family: inherit; font-weight: 600; transition: all 0.2s; outline: none; }
 
-/* Скрытие элементов */
 .hidden { display: none !important; }
 
-/* Поля ввода */
 input, select { padding: 14px 16px; border: 2px solid transparent; border-radius: 12px; background: var(--bg-color); color: var(--text-color); outline: none; font-size: 15px; width: 100%; transition: border 0.2s; }
 input:focus, select:focus { border-color: var(--accent); }
 .modal input { margin-bottom: 15px; }
@@ -86,11 +84,16 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
 .sub-cat:hover { color: var(--accent); background: var(--bg-secondary); }
 .sub-cat.active { font-weight: 700; color: var(--accent); background: var(--bg-secondary); }
 
-/* Каталог (ИСПРАВЛЕНА СЕТКА) */
+/* Каталог */
 .catalog { flex: 1; }
 .catalog-header { margin-bottom: 25px; }
 .catalog-header h2 { font-size: 28px; font-weight: 900; font-family: 'Unbounded', sans-serif; }
-.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+.products-grid { 
+    display: grid !important; 
+    grid-template-columns: repeat(3, 1fr) !important; 
+    gap: 25px !important; 
+    width: 100% !important; 
+}
 
 /* Карточка */
 .product-card { background: var(--card-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); position: relative; display: flex; flex-direction: column; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid var(--border-color); }
@@ -231,7 +234,10 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
     .layout { flex-direction: column; padding: 15px; padding-bottom: 90px; }
     .catalog-wrapper { flex-direction: column; }
     .sidebar { width: 100%; margin-bottom: 20px; }
-    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+    .products-grid { 
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 15px !important; 
+    }
     .product-title { font-size: 14px; }
     .product-price { font-size: 18px; }
     .mobile-nav { display: flex; }
@@ -239,6 +245,7 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
     .pdp-title { font-size: 24px; }
     .pdp-price { font-size: 28px; }
 }
+
 /* --- НОВОГОДНИЙ СНЕГОПАД --- */
 #snow-container {
     position: fixed;
@@ -246,8 +253,8 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
     left: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none; /* Чтобы снежинки не мешали кликам */
-    z-index: 0; /* Снег на заднем плане */
+    pointer-events: none; 
+    z-index: 0; 
     overflow: hidden;
 }
 
