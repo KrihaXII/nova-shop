@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCategories();
     renderProducts();
     setupEventListeners();
+    startSnow(); // Запуск снега
 });
 
 // УПРАВЛЕНИЕ ДАННЫМИ ПОЛЬЗОВАТЕЛЯ
@@ -463,23 +464,26 @@ function setupEventListeners() {
 
     document.getElementById('logoutBtn').addEventListener('click', logoutUser);
 }
+
 // --- НОВОГОДНИЙ СНЕГОПАД ---
-function createSnow() {
+function startSnow() {
     const container = document.getElementById('snow-container');
-    if (!container) return;
+    if (!container) {
+        console.log("Контейнер снега не найден!");
+        return;
+    }
     
-    const snowflakeCount = 50; // Количество снежинок (можно увеличить)
+    const snowflakeCount = 70; 
     
     for (let i = 0; i < snowflakeCount; i++) {
         const snowflake = document.createElement('div');
         snowflake.classList.add('snowflake');
-        snowflake.innerHTML = '❅'; // Символ снежинки
+        snowflake.innerHTML = '❅'; 
         
-        // Рандомные параметры для каждой снежинки
-        const left = Math.random() * 100; // Позиция по горизонтали
-        const animationDuration = Math.random() * 5 + 5; // Скорость падения (5-10 сек)
-        const delay = Math.random() * 5; // Задержка старта
-        const size = Math.random() * 1.5 + 0.5; // Размер
+        const left = Math.random() * 100;
+        const animationDuration = Math.random() * 5 + 5; 
+        const delay = Math.random() * 5; 
+        const size = Math.random() * 1.5 + 0.5;
         
         snowflake.style.left = left + '%';
         snowflake.style.animationDuration = animationDuration + 's';
@@ -490,8 +494,3 @@ function createSnow() {
         container.appendChild(snowflake);
     }
 }
-
-// Запускаем снег после загрузки DOM
-document.addEventListener('DOMContentLoaded', () => {
-    createSnow();
-});
